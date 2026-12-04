@@ -72,9 +72,10 @@ tags
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,git,vim
 
-# Videos stay local
+# Videos and their comparison images stay local
 *.mov
 *.mp4
+*_compare.jpg
 
 # Python
 .venv/
