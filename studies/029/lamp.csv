@@ -1,0 +1,6 @@
+frame_start,look,blue_pixels,blue_level,red_gain,green_gain,blue_gain,limited
+0,light-blue,48817,0.440067,1.211586,1.211586,0.969269,True
+255,light-blue,57895,0.209587,2.5,2.5,2.0,True
+508,light-blue,31263,0.538097,0.990862,0.990862,0.79269,True
+761,light-blue,32592,0.258831,1.987738,1.948016,1.647965,False
+1268,light-blue,46157,0.439535,0.900758,0.902667,0.970444,False

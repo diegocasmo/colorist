@@ -1,0 +1,469 @@
+{
+  "title": "Studio 029",
+  "source_sha256": "5e888efb6defd5dd50ff737e555d39022e1bc9b2f77abfe780c263042d7ea940",
+  "look": {
+    "saturation": 0.976,
+    "shadows": [-0.0021, -0.0048],
+    "lights": [0.0009, 0.0032],
+    "bands": [
+      {
+        "hue": [217, 56, 86],
+        "chroma": [0.052, 0.222, 0.825, 1.3],
+        "stops": [-1.332, 1.773, 5, 7],
+        "exposure": -1.3818,
+        "saturation": 0.551,
+        "toward": [235, 0.591]
+      },
+      {
+        "hue": [215, 44, 88],
+        "chroma": [0.012, 0.062, 0.133, 0.24],
+        "saturation": 0.65,
+        "toward": [240, 0.117]
+      },
+      {
+        "hue": [306, 13, 47],
+        "chroma": [0.008, 0.029, 0.147, 0.257],
+        "saturation": 0.42
+      },
+      {
+        "hue": [38, 7, 19],
+        "chroma": [0.041, 0.12, 0.43, 0.59],
+        "saturation": 0.905,
+        "toward": [43, 0.204]
+      },
+      {
+        "hue": [61, 7, 15],
+        "chroma": [0.063, 0.153, 0.52, 0.69],
+        "saturation": 0.94,
+        "toward": [63, 0.252],
+        "exposure": -0.061
+      },
+      {
+        "hue": [88, 11, 29],
+        "chroma": [0.073, 0.193, 0.57, 0.68],
+        "saturation": 0.74,
+        "toward": [67, 0.5],
+        "exposure": -0.122
+      },
+      {
+        "hue": [137, 11, 35],
+        "saturation": 0.69
+      },
+      {
+        "chroma": [-0.12, -0.04, 0.035, 0.115],
+        "saturation": 0.705
+      },
+      {
+        "stops": [-24, -11, -2.53, -0.291],
+        "saturation": 0.623
+      },
+      {
+        "chroma": [0.2, 0.298, 1.32, 1.55],
+        "saturation": 0.88
+      },
+      {
+        "hue": [175, 14, 31],
+        "chroma": [0.046, 0.186, 0.57, 0.81],
+        "exposure": -0.055,
+        "saturation": 0.965,
+        "toward": [210, 0.18]
+      },
+      {
+        "hue": [69, 22, 45],
+        "chroma": [0.048, 0.122, 0.54, 0.73],
+        "stops": [2.4, 3.71, 6, 8],
+        "saturation": 0.732
+      },
+      {
+        "hue": [351, 16, 34],
+        "chroma": [0.018, 0.066, 0.319, 0.41],
+        "saturation": 0.623,
+        "toward": [32, 0.74]
+      },
+      {
+        "hue": [251, 24, 65],
+        "chroma": [0.064, 0.197, 0.723, 0.922],
+        "stops": [-6, -3.5, -0.11, 1.34],
+        "saturation": 0.647
+      },
+      {
+        "hue": [46, 8, 20],
+        "chroma": [0.08, 0.158, 0.48, 0.71],
+        "saturation": 0.956
+      }
+    ],
+    "key": {
+      "hue": [43, 18, 48],
+      "chroma": [0.015, 0.093, 0.46, 0.63],
+      "stops": [-3.25, -0.8, 1.83, 3.49]
+    }
+  },
+  "shots": [
+    {
+      "start": 0,
+      "grade": {
+        "tone": [0.044, 0.062, 0.078, 0.085, 0.1003, 0.1207, 0.15, 0.2093, 0.3087, 0.4493, 0.5787, 0.702, 0.833, 0.932],
+        "bands": [
+          {
+            "hue": [217, 54, 84],
+            "chroma": [0.072, 0.208, 0.81, 1.12],
+            "stops": [-1.21, 1.95, 5, 7],
+            "exposure": 0.048,
+            "saturation": 1.071
+          }
+        ],
+        "balance": [0, 0, 0.006]
+      },
+      "windows": [
+        {
+          "ellipse": [0.342, 0.309, 0.289, 0.216],
+          "core": 0.36,
+          "exposure": 0.219,
+          "keyed": true
+        },
+        {
+          "gradient": [0, 0.72, 0, 0.969],
+          "exposure": -0.898942,
+          "saturation": 0.6721
+        },
+        {
+          "ellipse": [0.45, 0.41, 0.75, 0.704],
+          "outside": true,
+          "core": 0.42,
+          "exposure": -0.1602,
+          "saturation": 0.91
+        },
+        {
+          "ellipse": [0.765, 0.632, 0.36, 0.153],
+          "core": 0.17,
+          "exposure": -0.1,
+          "color": [-0.1, -0.01, 0.067, 0.194],
+          "tint": [-0.0055, 0.001, 0.008]
+        },
+        {
+          "ellipse": [0.216, 0.638, 0.388, 0.269],
+          "core": 0.18,
+          "exposure": 0.07,
+          "saturation": 0.99,
+          "level": [0.041, 0.129, 0.436, 0.683]
+        },
+        {
+          "ellipse": [0.186, 0.586, 0.22, 0.09064],
+          "core": 0.19,
+          "exposure": -0.12382,
+          "saturation": 0.95648,
+          "tint": [-0.00804, 0.00536, -0.0067],
+          "keyed": true
+        },
+        {
+          "ellipse": [0.259, 0.692, 0.237, 0.083],
+          "core": 0.33,
+          "exposure": 0.03116,
+          "saturation": 0.963,
+          "tint": [0.00114, -0.0019, 0.0057],
+          "keyed": true
+        }
+      ],
+      "hero": 50,
+      "note": "Keep the wall behind the head quiet. Lift warm facial mids and hold the candle."
+    },
+    {
+      "start": 255,
+      "grade": {
+        "tone": [0.043, 0.061, 0.076, 0.083, 0.0953, 0.1147, 0.141, 0.1913, 0.2787, 0.3903, 0.5497, 0.684, 0.819, 0.928],
+        "bands": [
+          {
+            "hue": [217, 54, 84],
+            "chroma": [0.072, 0.208, 0.81, 1.12],
+            "stops": [-1.21, 1.95, 5, 7],
+            "exposure": 0.121,
+            "saturation": 1.039
+          },
+          {
+            "hue": [39, 10, 27],
+            "chroma": [0.04, 0.108, 0.37, 0.52],
+            "saturation": 1.048,
+            "toward": [47, 0.171]
+          },
+          {
+            "hue": [184, 14, 39],
+            "chroma": [0.079, 0.213, 0.83, 0.93],
+            "exposure": -0.042
+          }
+        ],
+        "balance": [0, 0.011, 0.012]
+      },
+      "windows": [
+        {
+          "ellipse": [0.405, 0.279, 0.241, 0.188],
+          "core": 0.36,
+          "exposure": 0.091,
+          "keyed": true
+        },
+        {
+          "gradient": [0, 0.651, 0, 0.971],
+          "exposure": -1.07,
+          "saturation": 0.6721
+        },
+        {
+          "ellipse": [0.45, 0.41, 0.75, 0.704],
+          "outside": true,
+          "core": 0.42,
+          "exposure": -0.1602,
+          "saturation": 0.91
+        },
+        {
+          "ellipse": [0.244, 0.546, 0.388, 0.269],
+          "core": 0.18,
+          "exposure": 0.07,
+          "saturation": 0.99,
+          "level": [0.041, 0.129, 0.436, 0.683]
+        },
+        {
+          "ellipse": [0.279, 0.519, 0.209, 0.081],
+          "core": 0.24,
+          "exposure": -0.12382,
+          "saturation": 0.95648,
+          "tint": [-0.00804, 0.00536, -0.0067],
+          "keyed": true
+        },
+        {
+          "ellipse": [0.264, 0.614, 0.26, 0.068],
+          "core": 0.33,
+          "exposure": 0.03116,
+          "saturation": 0.963,
+          "tint": [0.00114, -0.0019, 0.0057],
+          "keyed": true
+        }
+      ],
+      "hero": 337,
+      "note": "Balance the profile with the opening. Let the desk and plant recede."
+    },
+    {
+      "start": 508,
+      "grade": {
+        "tone": [0.045, 0.063, 0.08, 0.089, 0.1023, 0.1247, 0.16, 0.2213, 0.3377, 0.4653, 0.5777, 0.715, 0.832, 0.937],
+        "bands": [
+          {
+            "hue": [217, 54, 84],
+            "chroma": [0.072, 0.208, 0.81, 1.12],
+            "stops": [-1.21, 1.95, 5, 7],
+            "exposure": -0.309,
+            "saturation": 1.036
+          },
+          {
+            "hue": [40, 9, 27],
+            "saturation": 0.966,
+            "toward": [48, 0.23]
+          }
+        ],
+        "balance": [0, 0.009, 0.027]
+      },
+      "windows": [
+        {
+          "ellipse": [0.292, 0.052, 0.418, 0.191],
+          "core": 0.36,
+          "exposure": 0.137,
+          "keyed": true
+        },
+        {
+          "gradient": [0, 0.736, 0, 0.98],
+          "exposure": -0.570935,
+          "saturation": 0.6721
+        },
+        {
+          "ellipse": [0.45, 0.41, 0.75, 0.704],
+          "outside": true,
+          "core": 0.42,
+          "exposure": -0.1602,
+          "saturation": 0.91
+        },
+        {
+          "ellipse": [0.776, 0.64, 0.522, 0.224],
+          "core": 0.351,
+          "exposure": -0.29,
+          "color": [-0.1, -0.01, 0.067, 0.209],
+          "tint": [-0.008, 0.001, 0.012]
+        },
+        {
+          "ellipse": [0.245, 0.514, 0.388, 0.269],
+          "core": 0.18,
+          "exposure": 0.07,
+          "saturation": 0.99,
+          "level": [0.041, 0.129, 0.436, 0.683]
+        },
+        {
+          "ellipse": [0.141, 0.52, 0.29, 0.11616],
+          "core": 0.19,
+          "exposure": -0.12382,
+          "saturation": 0.95648,
+          "tint": [-0.00804, 0.00536, -0.0067],
+          "keyed": true
+        },
+        {
+          "ellipse": [0.27, 0.673, 0.32, 0.096],
+          "core": 0.33,
+          "exposure": 0.03116,
+          "saturation": 0.963,
+          "tint": [0.00114, -0.0019, 0.0057],
+          "keyed": true
+        }
+      ],
+      "hero": 576,
+      "note": "Keep the shaded hand distinct from the figured wood as the frame tightens."
+    },
+    {
+      "start": 761,
+      "grade": {
+        "tone": [0.037, 0.054, 0.07, 0.076, 0.0873, 0.1047, 0.126, 0.1703, 0.2497, 0.3443, 0.4567, 0.66, 0.776, 0.915],
+        "bands": [
+          {
+            "hue": [217, 54, 84],
+            "chroma": [0.072, 0.208, 0.81, 1.12],
+            "stops": [-1.21, 1.95, 5, 7],
+            "exposure": 0.209,
+            "saturation": 1.084
+          },
+          {
+            "hue": [43, 9, 19],
+            "saturation": 0.992,
+            "toward": [45, 0.157]
+          },
+          {
+            "hue": [61, 6, 25],
+            "saturation": 1.02,
+            "toward": [57, 0.195]
+          },
+          {
+            "hue": [84, 11, 30],
+            "chroma": [0.09, 0.193, 0.79, 1.1],
+            "saturation": 0.813,
+            "toward": [64, 0.29],
+            "exposure": -0.175
+          },
+          {
+            "chroma": [-0.19, -0.039, 0.05, 0.143],
+            "saturation": 0.678
+          }
+        ],
+        "balance": [-0.019, 0, 0.046]
+      },
+      "windows": [
+        {
+          "ellipse": [0.367, 0.111, 0.392, 0.236],
+          "core": 0.36,
+          "exposure": -0.003,
+          "keyed": true
+        },
+        {
+          "gradient": [0, 0.68, 0, 0.94],
+          "exposure": -0.71087,
+          "saturation": 0.6721
+        },
+        {
+          "ellipse": [0.45, 0.41, 0.75, 0.704],
+          "outside": true,
+          "core": 0.42,
+          "exposure": -0.1602,
+          "saturation": 0.91
+        },
+        {
+          "ellipse": [0.55, 0.665, 0.84, 0.204],
+          "core": 0.493,
+          "exposure": -0.184,
+          "tint": [-0.012, 0.0008, 0.013],
+          "color": [-0.1, -0.01, 0.082, 0.216],
+          "level": [0.17, 0.42, 0.82, 1]
+        },
+        {
+          "ellipse": [0.339, 0.421, 0.388, 0.269],
+          "core": 0.18,
+          "exposure": 0.07,
+          "saturation": 0.99,
+          "level": [0.041, 0.129, 0.436, 0.683]
+        }
+      ],
+      "hero": 761,
+      "note": "Tame the yellow reflections across frets and denim without dulling the ring."
+    },
+    {
+      "start": 1268,
+      "grade": {
+        "tone": [0.043, 0.061, 0.076, 0.085, 0.1003, 0.1197, 0.149, 0.2053, 0.3037, 0.4193, 0.5517, 0.678, 0.809, 0.927],
+        "bands": [
+          {
+            "hue": [217, 54, 84],
+            "chroma": [0.072, 0.208, 0.81, 1.12],
+            "stops": [-1.21, 1.95, 5, 7],
+            "exposure": -0.105,
+            "saturation": 1.107
+          },
+          {
+            "hue": [41, 8, 26],
+            "saturation": 0.982,
+            "toward": [46, 0.223]
+          }
+        ],
+        "balance": [0, 0.004, 0.026]
+      },
+      "windows": [
+        {
+          "ellipse": [0.215, 0.293, 0.247, 0.198],
+          "core": 0.36,
+          "exposure": 0.109,
+          "keyed": true,
+          "track": [
+            [1268, 0.252, 0.309],
+            [1450, 0.25, 0.313],
+            [1524, 0.22, 0.267],
+            [1560, 0.215, 0.26]
+          ]
+        },
+        {
+          "gradient": [0, 0.742, 0, 0.968],
+          "exposure": -0.850805,
+          "saturation": 0.6721
+        },
+        {
+          "ellipse": [0.45, 0.41, 0.75, 0.704],
+          "outside": true,
+          "core": 0.42,
+          "exposure": -0.1602,
+          "saturation": 0.91
+        },
+        {
+          "ellipse": [0.765, 0.632, 0.36, 0.153],
+          "core": 0.17,
+          "exposure": -0.193,
+          "color": [-0.1, -0.01, 0.067, 0.194],
+          "tint": [-0.0055, 0.001, 0.008]
+        },
+        {
+          "ellipse": [0.17, 0.612, 0.388, 0.269],
+          "core": 0.18,
+          "exposure": 0.07,
+          "saturation": 0.99,
+          "level": [0.041, 0.129, 0.436, 0.683]
+        },
+        {
+          "ellipse": [0.181, 0.578, 0.227, 0.095],
+          "core": 0.24,
+          "exposure": -0.12382,
+          "saturation": 0.95648,
+          "tint": [-0.00804, 0.00536, -0.0067],
+          "keyed": true
+        },
+        {
+          "ellipse": [0.289, 0.687, 0.257, 0.09],
+          "core": 0.33,
+          "exposure": 0.03116,
+          "saturation": 0.963,
+          "tint": [0.00114, -0.0019, 0.0057],
+          "keyed": true
+        }
+      ],
+      "hero": 1582,
+      "note": "Give the turn into the smile room to brighten. Retain a trace of cyan at the edge."
+    }
+  ]
+}

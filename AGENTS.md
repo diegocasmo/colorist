@@ -1,6 +1,6 @@
-# AGENTS.md
+# Colorist
 
-Color-grade Diego's guitar videos with the approved look for the lamp color.
+Use the [grade skill](.agents/skills/grade/SKILL.md) for Diego's finished HDR guitar edits. Own the grade, inspection, revisions and export. Match the takes by eye in sequence. Keep the performance, timing and audio intact.
 
 ## Skills
 
@@ -10,3 +10,5 @@ Color-grade Diego's guitar videos with the approved look for the lamp color.
 ## Rules
 
 - Install tools with `./setup.sh` and run Python with `uv run`.
+- Keep the original and all delivered masters. Write a new version for each revision.
+- Use the local HD simulation for publishing checks unless Diego asks for an upload.

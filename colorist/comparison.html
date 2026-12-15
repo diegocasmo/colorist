@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Color study</title>
+<style>
+:root{color-scheme:dark;--gold:#efc48b;--ink:#f4f3ef;--muted:#aeafb2;--rule:#373738}
+*{box-sizing:border-box}
+body{margin:0;background:#141516;color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{height:100vh;height:100dvh;min-height:500px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;max-width:1880px;margin:auto;padding:0 clamp(12px,2.8vw,48px)}
+header,footer,.group,.bar,.step,.modes,.notes,.brand{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px;padding:14px 0}
+header{border-bottom:1px solid var(--rule)}
+.brand{gap:13px;font-size:22px;letter-spacing:-.04em;font-weight:640}
+.brand small{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.15em;color:var(--gold)}
+button{background:none;color:inherit;cursor:pointer;font:inherit;border:0;border-radius:6px;padding:8px 12px;white-space:nowrap;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:hover{background:#343536}button:disabled{opacity:.3;cursor:auto}
+button[aria-pressed=true]{color:#181613;background:var(--gold)}
+.group{gap:3px;background:#242526;border-radius:8px;padding:3px;color:#d7d7d7;font-size:13px}
+.bar{gap:13px;flex-wrap:wrap;justify-content:center}
+section{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0;padding:14px 0}
+#stage{display:flex;justify-content:center;align-items:center;gap:10px;min-height:0;overflow:hidden;background:#101112}
+figure{margin:0;position:relative;min-width:0}
+figure img{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
+figcaption,#right{position:absolute;top:10px;left:10px;padding:5px 8px;border-radius:4px;font-size:12px;background:rgba(16,16,16,.74)}
+#right{left:auto;right:10px;color:var(--gold)}
+#overlay{position:absolute;inset:0}
+#cursor{position:absolute;top:0;bottom:0;width:2px;background:#f6f5ef;box-shadow:0 0 2px #222}
+#cursor:after{content:"‹  ›";background:#f6f5ef;color:#121314;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:20px;padding:2px 9px 5px;white-space:pre;font-size:19px;font-weight:bold}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+#stage:focus-within figure:last-child{outline:1px solid var(--gold)}
+.final{color:var(--gold)}
+[hidden]{display:none!important}
+.notes{gap:12px;justify-content:center;color:var(--muted);font-size:13px;line-height:1.45;min-height:25px;text-align:center}
+#time{font:12px ui-monospace,Menlo,monospace;white-space:nowrap;color:var(--gold)}
+footer{border-top:1px solid var(--rule);justify-content:center}
+#takes{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#takes button{position:relative;border:1px solid transparent;background:#212222;padding:3px;font-size:12px;color:var(--muted)}
+#takes button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#takes img{width:46px;height:56px;border-radius:3px;object-fit:cover;object-position:center 34%;display:block;margin-bottom:4px}
+.step{font-size:24px}
+@media(max-width:750px){
+  main{padding:0 9px}
+  .brand{font-size:18px;min-width:0;overflow-wrap:anywhere}.brand small{display:none}
+  .bar{gap:5px}.group{font-size:12px;padding:2px}
+  button{padding:8px 9px}header,footer{padding:8px 0;gap:5px}
+  section{padding:8px 0;gap:6px}
+  .notes{flex-direction:column;gap:2px;font-size:12px;min-height:55px}
+  #takes{gap:4px}#takes img{width:37px;height:39px}
+  #stage{gap:4px}
+  figcaption,#right{top:6px;font-size:10px;left:6px}#right{left:auto;right:6px}
+}
+@media(max-height:650px){#takes img{display:none}#takes button{padding:7px 12px}footer,header{padding:6px 0}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span id="title"></span><small>Color study</small></div>
+    <div class="group" id="views" aria-label="Viewing conditions">
+      <button data-id="apple" title="Graded files decoded by AVFoundation into sRGB">Mac</button>
+      <button data-id="hd" title="Local 1080p H.264 transcode, simulated 2.2 gamma">HD simulation</button>
+    </div>
+  </header>
+  <section>
+    <div class="bar">
+      <div class="group" id="sources" aria-label="Compare the final grade with">
+        <button data-id="Neutral" title="Neutral SDR rendering of the HDR source">Neutral</button>
+        <button data-id="Previous">Previous</button>
+      </div>
+      <div class="group" id="modes" aria-label="Comparison layout">
+        <button data-id="pair">Pair</button><button data-id="wipe">Wipe</button><button data-id="final">Final</button>
+      </div>
+    </div>
+    <div id="stage">
+      <figure id="left"><img id="before" alt=""><figcaption id="labelA"></figcaption></figure>
+      <figure id="hero">
+        <img id="after" alt="Final grade">
+        <img id="overlay" hidden alt="">
+        <figcaption id="labelB" class="final">Final</figcaption><span id="right" hidden>Final</span>
+        <span id="cursor" hidden></span>
+        <input id="split" type="range" min="0" max="100" value="50" aria-label="Reveal comparison" hidden>
+      </figure>
+    </div>
+    <div class="notes" aria-live="polite"><span id="time"></span><span id="note"></span></div>
+  </section>
+  <footer>
+    <button class="step" id="prev" aria-label="Previous take">‹</button>
+    <nav id="takes" aria-label="Takes"></nav>
+    <button class="step" id="next" aria-label="Next take">›</button>
+  </footer>
+</main>
+<script id="study" type="application/json">__DECK__</script>
+<script>
+const el = id => document.getElementById(id)
+const film = JSON.parse(el('study').textContent)
+const state = {i:0, sources:film.baseline?'Previous':'Neutral', views:innerWidth<620?'hd':'apple', modes:innerWidth<620?'wipe':'pair'}
+const stage=el('stage')
+document.title=film.title+' · Color study'
+el('title').textContent=film.title
+el('sources').hidden=!film.baseline
+const number=n=>String(n).padStart(2,'0')
+function fit(){
+  const ratio=film.size[0]/film.size[1]
+  const maxWidth=state.modes==='pair'?(stage.clientWidth-10)/2:stage.clientWidth
+  const w=Math.min(maxWidth,stage.clientHeight*ratio)
+  for(const id of ['left','hero']){
+    el(id).style.width=w+'px'
+    el(id).style.height=(w/ratio)+'px'
+  }
+}
+function wipe(){
+  const v=+el('split').value
+  el('overlay').style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+  el('cursor').style.left=v+'%'
+}
+function refresh(){
+  const t=film.takes[state.i], mode=state.modes, split=mode==='wipe'
+  el('left').hidden=mode!=='pair'
+  el('before').src=el('overlay').src=t[state.sources][state.views]
+  el('before').alt=state.sources
+  el('after').src=t.Final[state.views]
+  el('labelA').textContent=state.sources
+  el('labelB').textContent=split?state.sources:'Final'
+  el('labelB').classList.toggle('final',!split)
+  for(const id of ['cursor','split','right','overlay'])el(id).hidden=!split
+  el('time').textContent='Take '+number(state.i+1)+'  ·  '+Math.floor(t.seconds/60)+':'+(t.seconds%60).toFixed(3).padStart(6,'0')+'  ·  f'+t.frame
+  el('note').textContent=t.note
+  el('prev').disabled=state.i===0
+  el('next').disabled=state.i===film.takes.length-1
+  document.querySelectorAll('button[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===state[b.parentElement.id]))
+  Array.from(el('takes').children).forEach((b,i)=>{
+    b.setAttribute('aria-pressed',i===state.i)
+    const src=film.takes[i].Final[state.views]
+    if(b.firstChild.getAttribute('src')!==src)b.firstChild.src=src
+  })
+  wipe()
+  fit()
+}
+function gotoTake(i){
+  state.i=Math.max(0,Math.min(i,film.takes.length-1))
+  refresh()
+  el('takes').children[state.i].scrollIntoView({block:'nearest',inline:'nearest'})
+}
+for(const [i,t] of film.takes.entries()){
+  const button=document.createElement('button'),thumb=new Image()
+  thumb.alt=''
+  button.append(thumb,number(i+1))
+  button.setAttribute('aria-label','Take '+(i+1))
+  button.onclick=()=>gotoTake(i)
+  el('takes').append(button)
+}
+document.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{
+  const group=b.parentElement.id
+  state[group]=b.dataset.id
+  if(group==='sources' && state.modes==='final')state.modes='wipe'
+  refresh()
+})
+el('prev').onclick=()=>gotoTake(state.i-1)
+el('next').onclick=()=>gotoTake(state.i+1)
+el('split').oninput=wipe
+window.addEventListener('keydown',e=>{
+  if(e.target===el('split'))return
+  if(e.key==='ArrowLeft')gotoTake(state.i-1)
+  if(e.key==='ArrowRight')gotoTake(state.i+1)
+})
+new ResizeObserver(fit).observe(stage)
+refresh()
+</script>
+</body>
+</html>
