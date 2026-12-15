@@ -76,6 +76,7 @@ tags
 *.mov
 *.mp4
 *_compare.jpg
+*_compare-[0-9]*.jpg
 *_compare.html
 studies/*/plates/
 studies/*/index.html
