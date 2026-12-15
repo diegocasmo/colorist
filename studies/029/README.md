@@ -89,4 +89,23 @@ For future films, carry forward the soft contrast, natural skin and clear separa
 
 The local 029 project keeps the competing recipes in `trials/`, grouped by comparison number. The 540-pixel creative tests used 65 samples per axis unless labeled otherwise. The release renderer uses 129 for proofs and exports. The stills from working versions can differ slightly from the decoded movies.
 
-[First render settings](first.json) · [V2](second.json) · [V3](grade.json) · [Area definitions](areas.json) · [Marked points](marks.json) · [Reproduction steps](../../README.md#reproduce-029)
+[First render settings](first.json) · [V2](second.json) · [V3](grade.json) · [Area definitions](areas.json) · [Marked points](marks.json)
+
+## Reproduce 029
+
+From the repository root with the original movie and prior master in place, choose an unused output name.
+
+```sh
+src=029-video-raw.mov
+prior=029-video-color-graded-codex.mov
+out=029-reprint.mov
+
+uv run python -m colorist study "$src"
+uv run python -m colorist proof "$src" studies/029/grade.json --baseline "$prior"
+uv run python -m colorist render "$src" studies/029/grade.json -o "$out"
+uv run python -m colorist verify "$src" "$out"
+uv run python -m colorist meter "$src" studies/029/areas.json "$prior" "$out" --step 4
+uv run python -m colorist meter "$src" studies/029/marks.json "$prior" "$out"
+uv run python -m colorist review "$src" "$out" --baseline "$prior"
+uv run python -m colorist motion "$src" "$out" --baseline "$prior"
+```

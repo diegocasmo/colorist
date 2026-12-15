@@ -2,6 +2,19 @@
 
 Use `uv run python -m colorist --help` from the repo root. Every command begins with the original edit. `study` makes a project keyed to its SHA-256 and preserves an existing `grade.json` on repeat scans. Work in copies of that draft. The [029 recipe](studies/029/grade.json) is an example of the format, with decisions specific to its shots.
 
+## Setup
+
+Use this Apple Silicon Mac with [Homebrew](https://brew.sh), [mise](https://mise.jdx.dev) and Apple's command line tools. Run `./setup.sh`. Run the tests with `uv run python -m unittest discover -v`.
+
+For sandboxed runs after setup, `uv run --no-cache --offline --frozen python` uses the installed environment without writing the shared cache. The Apple decode needs permission to use native media services.
+
+## Delivery
+
+- Input is a finished, upright, square-pixel, constant-rate, 10-bit HLG BT.2020 edit in video range, with one picture track starting at zero. Dolby Vision 8.4 footage uses its HLG base layer. The engine rejects unrecognized transfers and variable frame timing.
+- The master is a Rec.709 SDR Main 10 HEVC MOV at the original size, rate and presentation times. The audio streams are copied. The renderer checks the compressed or PCM payload, decoded samples, format and timing before publishing the file locally.
+- The master sits beside its `.grade.json` settings, `.qc.json` report, a comparison JPEG and an offline HTML viewer. A revision can include a synchronized `_compare.mov` with the previous grade on the left. The HD viewing test is a local H.264 simulation. The Mac check uses AVFoundation and ColorSync on the encoded movie.
+- Working files live in `.colorist/<source>-<hash>/` beside the input. Keep the recipe and reports with the delivery. The source and existing masters stay intact.
+
 ## Shot list
 
 `source_sha256` binds settings to the source. `title` names the trial in the proof. `look` sets the common treatment. Each entry in `shots` has an inclusive `start` frame, beginning with zero. The next start ends the previous shot. Set `hero` to a frame in that range for the viewer and `note` to a short visual observation.
