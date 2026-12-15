@@ -59,6 +59,11 @@ def check_reference(source, movie):
     require(tags(movie.video) == SDR and movie.size == source.size and movie.rate == source.rate and
             movie.count == source.count and movie.duration == source.duration,
             "The SDR comparison must use the same edit, picture size and timeline")
+    report = movie.path.with_suffix(".qc.json")
+    if report.is_file():
+        audit = json.loads(report.read_text())
+        require(audit["source_sha256"] == digest(source.path), "This master belongs to a different edit")
+        require(audit["sha256"] == digest(movie.path), "The comparison master has changed since inspection")
 
 
 def raw_args(width, height, rate, fmt="gbrp16le"):

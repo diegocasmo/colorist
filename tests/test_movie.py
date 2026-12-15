@@ -6,20 +6,21 @@ import unittest
 
 import numpy as np
 
-from colorist.media import FFMPEG, Movie, audio_fingerprint, select, verify
+from colorist.media import FFMPEG, Movie, audio_fingerprint, check_reference, select, verify
 from colorist.meter import meter
-from colorist.proof import blind_columns, proof
+from colorist.proof import blind_columns, proof, read_recipe
 from colorist.render import render
-from colorist.review import inspection_rows, motion
+from colorist.review import inspection_rows, motion, stress
 from colorist.survey import boundaries, project, samples, survey
 
 
-def fixture(path, *, short_tail=False, rate="24", sdr=False):
+def fixture(path, *, short_tail=False, rate="24", sdr=False, size="90x160",
+            colors=("0x173e8b", "0xe1906c", "0x173e8b")):
     # The first and last shots share a color. A histogram of the entire movie cannot
     # tell how many times the lighting changes.
     sources = []
-    for color in ("0x173e8b", "0xe1906c", "0x173e8b"):
-        sources.extend(["-f", "lavfi", "-i", f"color=c={color}:size=90x160:r={rate}"])
+    for color in colors:
+        sources.extend(["-f", "lavfi", "-i", f"color=c={color}:size={size}:r={rate}"])
     hdr = ("bt709", "bt709", "bt709") if sdr else ("bt2020", "arib-std-b67", "bt2020nc")
     filters = (f"[0:v]trim=end_frame=8[a];[1:v]trim=end_frame=8[b];[2:v]trim=end_frame=8[c];"
                f"[a][b][c]concat=n=3:v=1:a=0,format=yuv420p10le,"
@@ -41,6 +42,31 @@ class MovieTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.source = self.root / "My edit.mov"
+
+    def test_new_edit_with_same_filename_gets_its_own_shot_list(self):
+        fixture(self.source, size="320x320")
+        first = Movie.open(self.source, source=True)
+        old_work, old_hash = project(first)
+        self.assertEqual(survey(first, old_work, old_hash)["proposed_cuts"], [8, 16])
+        self.source.rename(self.root / "Previous edit.mov")
+        fixture(self.source, size="320x320", colors=("0x416952",) * 3)
+        current = Movie.open(self.source, source=True)
+        work, signature = project(current)
+        self.assertNotEqual(work, old_work)
+        self.assertEqual(survey(current, work, signature)["proposed_cuts"], [])
+        draft = read_recipe(work / "grade.json", signature, current)
+        self.assertEqual([s["start"] for s in draft["shots"]], [0])
+        self.assertEqual(draft["look"], {})
+        with self.assertRaisesRegex(ValueError, "different edit"):
+            read_recipe(old_work / "grade.json", signature, current)
+
+    def test_hd_preview_keeps_square_pixels_after_rounding(self):
+        fixture(self.source, size="400x224", sdr=True)
+        master = Movie.open(self.source)
+        preview = stress(master, self.root)
+        self.assertEqual(preview.size, (1928, 1080))
+        self.assertEqual(preview.video["sample_aspect_ratio"], "1:1")
+        self.assertEqual(preview.count, master.count)
 
     def test_survey_extremes_and_cut_pairs(self):
         stats = np.zeros((20, 6))
@@ -110,6 +136,10 @@ class MovieTests(unittest.TestCase):
         pages = proof(movie, work, [recipe], [7, 8, 15, 16], baseline=Movie.open(output))
         self.assertTrue(pages[0].stat().st_size > 1000)
         previous = Movie.open(output)
+        other = self.root / "Other edit.mov"
+        fixture(other, short_tail=True, colors=("0x416952",) * 3)
+        with self.assertRaisesRegex(ValueError, "different edit"):
+            check_reference(Movie.open(other, source=True), previous)
         pair = Movie.open(motion(movie, recipe, previous, previous))
         self.assertEqual(pair.size, (180, 184))
         self.assertEqual(pair.pts, movie.pts)
@@ -122,7 +152,7 @@ class MovieTests(unittest.TestCase):
             render(movie, recipe, work, self.source)
 
     def test_fractional_rate_and_audio(self):
-        fixture(self.source, rate="24000/1001")
+        fixture(self.source, rate="24000/1001", size="320x180")
         movie = Movie.open(self.source, source=True)
         self.assertEqual(movie.pts[-1], 23 * 2002)
         work, signature = project(movie)
@@ -130,6 +160,7 @@ class MovieTests(unittest.TestCase):
         output = self.root / "Master.mov"
         qc = render(movie, recipe, work, output)
         self.assertEqual(qc["rate"], "24000/1001")
+        self.assertEqual(qc["encode"]["grid"], [192, 108])
         self.assertEqual(Movie.open(output).pts, movie.pts)
         bad = self.root / "bad.mov"
         subprocess.run([*FFMPEG, "-i", output, "-c:v", "copy", "-af", "volume=0", "-c:a", "pcm_s24le",

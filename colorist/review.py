@@ -14,13 +14,14 @@ from .survey import analyze, frame_cache, project, ranges
 
 
 def stress(movie, work):
-    output = work / "hd-test.mp4"
+    output = work / "hd-preview.mp4"
     if output.exists():
         return Movie.open(output)
     scale = "1080:-2" if movie.size[0] < movie.size[1] else "-2:1080"
     with tempfile.TemporaryDirectory(dir=work) as temp:
         staged = Path(temp) / output.name
-        subprocess.run([*FFMPEG, *movie.input(), "-vf", f"scale={scale}:flags=lanczos,format=yuv420p",
+        # Rounding the long side to an even size can give the preview non-square pixels.
+        subprocess.run([*FFMPEG, *movie.input(), "-vf", f"scale={scale}:flags=lanczos,setsar=1,format=yuv420p",
                         "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-maxrate", "6M",
                         "-bufsize", "12M", *SDR_TAGS, "-fps_mode", "passthrough", staged], check=True)
         staged.replace(output)

@@ -12,7 +12,7 @@ import numpy as np
 from .media import (DECODE, FFMPEG, OUTPUT, SDR_TAGS, digest, frame_expression, pipeline, raw_args,
                     require, select, verify)
 from .recipe import processor, validate, write_plan
-from .survey import ranges
+from .survey import ranges, survey_size
 
 
 def evidence_frames(recipe, count):
@@ -23,9 +23,10 @@ def evidence_frames(recipe, count):
     return sorted(ids)
 
 
-def split_filter(frames, encoding):
+def split_filter(frames, encoding, grid):
+    width, height = grid
     prefix = f"{OUTPUT},split=3[picture]" if encoding else "showinfo=checksum=0,split=2"
-    return (f"[0:v:0]{prefix}[check][sample];[check]scale=108:192:flags=area,"
+    return (f"[0:v:0]{prefix}[check][sample];[check]scale={width}:{height}:flags=area,"
             f"format=gray16le[small];[sample]{select(frames)}[full]")
 
 
@@ -35,12 +36,12 @@ def taps(folder, name):
                         "-f", "rawvideo", folder / f"{name}-{label}.raw")]
 
 
-def compare_encode(folder, movie, frames):
+def compare_encode(folder, movie, frames, grid):
     signals = []
     for name in ("before", "after"):
         small = folder / f"{name}-small.raw"
         full = folder / f"{name}-full.raw"
-        require(small.stat().st_size == movie.count * 108 * 192 * 2, "Missing frames during comparison")
+        require(small.stat().st_size == movie.count * grid[0] * grid[1] * 2, "Missing frames during comparison")
         require(full.stat().st_size == len(frames) * movie.size[0] * movie.size[1] * 3,
                 "Incomplete quality samples")
         signals.append(np.memmap(small, "<u2", "r").reshape(movie.count, -1))
@@ -53,19 +54,20 @@ def compare_encode(folder, movie, frames):
     data = (folder / "ssim.txt").read_text()
     scores = [float(x) for x in re.findall(r"All:([0-9.]+)", data)]
     require(len(scores) == len(frames), "SSIM did not score every inspection frame")
-    return {"max_frame_luma_mae": float(diff.max()), "worst_frame": int(diff.argmax()),
+    return {"grid": list(grid), "max_frame_luma_mae": float(diff.max()), "worst_frame": int(diff.argmax()),
             "ssim_mean": float(np.mean(scores)), "ssim_by_frame": dict(zip(frames, scores))}
 
 
 def encode(movie, recipe, work, folder, master):
     frames = evidence_frames(recipe, movie.count)
+    grid = survey_size(movie)
     starts = [s["start"] for s in recipe["shots"]]
     plan = write_plan(recipe, range(movie.count), folder)
     decode = [*FFMPEG, *movie.input(), "-vf", DECODE, "-fps_mode", "passthrough", "-f", "rawvideo", "-"]
     grade = [processor(work), *map(str, movie.size), plan, "4"]
     # Test the actual pre-encoder YUV, including the final chroma downsample.
     encoder = [*FFMPEG, "-stats", "-stats_period", "10", *raw_args(*movie.size, movie.rate),
-               "-i", "-", "-i", movie.path, "-filter_complex", split_filter(frames, True),
+               "-i", "-", "-i", movie.path, "-filter_complex", split_filter(frames, True, grid),
                "-map", "[picture]", "-map", "1:a?", "-map_metadata", "-1", "-map_chapters", "-1",
                "-c:a", "copy", "-c:v", "libx265", "-preset", "medium", "-crf", "9", "-profile:v", "main10",
                "-tag:v", "hvc1", "-pix_fmt", "yuv420p10le", *SDR_TAGS,
@@ -75,9 +77,9 @@ def encode(movie, recipe, work, folder, master):
                *movie.timing(), "-movflags", "+faststart", master, *taps(folder, "before")]
     pipeline(decode, grade, encoder)
     print("Verifying picture, timing and audio...", flush=True)
-    after = ["-filter_complex", split_filter(frames, False), *taps(folder, "after")]
+    after = ["-filter_complex", split_filter(frames, False, grid), *taps(folder, "after")]
     report = verify(movie, master, starts, evidence=after)
-    report["encode"] = compare_encode(folder, movie, frames)
+    report["encode"] = compare_encode(folder, movie, frames, grid)
     return report
 
 
