@@ -76,6 +76,12 @@ tags
 *.mov
 *.mp4
 *_compare.jpg
+*_compare.html
+studies/*/plates/
+studies/*/index.html
+.colorist/
+*.grade.json
+*.qc.json
 
 # Python
 .venv/
