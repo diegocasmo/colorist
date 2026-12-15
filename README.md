@@ -2,13 +2,13 @@
 
 ## Grade a new video
 
-1. Put your finished HDR video (10-bit HLG) with final audio in the `colorist` folder, next to this README.
-2. Open that folder in Codex and send this prompt with your filename.
+1. Put your finished HDR video (10-bit HLG) with final audio next to this README.
+2. Open this folder in an AI agent that can run local commands and inspect images. Send this prompt with your filename.
 
 ```text
-$grade 030-video-raw.mov
+Follow .agents/skills/grade/SKILL.md to grade my-video.mov.
 ```
 
-Codex grades each take, checks the cuts and saves a new MOV, a comparison and a quality report beside the original. The audio stays unchanged.
+The agent saves a new MOV with the original audio, a comparison and a quality report beside your video.
 
-[Setup](CONTROLS.md#setup) · [Grading workflow](.agents/skills/grade/SKILL.md) · [029 example](studies/029/README.md)
+[Setup](CONTROLS.md#setup) · [Input and output](CONTROLS.md#delivery)

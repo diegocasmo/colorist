@@ -1,1 +1,1 @@
-"""Local HLG finishing tools for guitar performance edits."""
+"""Local grading and review tools for finished HLG edits."""

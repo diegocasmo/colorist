@@ -1,10 +1,10 @@
 # Building a grade
 
-Use `uv run python -m colorist --help` from the repo root. Every command begins with the original edit. `study` makes a project keyed to its SHA-256 and preserves an existing `grade.json` on repeat scans. Work in copies of that draft. The [029 recipe](studies/029/grade.json) is an example of the format, with decisions specific to its shots.
+Run `uv run python -m colorist --help` from the repo root for the available commands. The [grade skill](.agents/skills/grade/SKILL.md) describes when to use them.
 
 ## Setup
 
-Use this Apple Silicon Mac with [Homebrew](https://brew.sh), [mise](https://mise.jdx.dev) and Apple's command line tools. Run `./setup.sh`. Run the tests with `uv run python -m unittest discover -v`.
+On an Apple Silicon Mac with [Homebrew](https://brew.sh), [mise](https://mise.jdx.dev) and Apple's command line tools, run `./setup.sh`. Run the tests with `uv run python -m unittest discover -v`.
 
 For sandboxed runs after setup, `uv run --no-cache --offline --frozen python` uses the installed environment without writing the shared cache. The Apple decode needs permission to use native media services.
 
@@ -12,14 +12,16 @@ For sandboxed runs after setup, `uv run --no-cache --offline --frozen python` us
 
 - Input is a finished, upright, square-pixel, constant-rate, 10-bit HLG BT.2020 edit in video range, with one picture track starting at zero. Dolby Vision 8.4 footage uses its HLG base layer. The engine rejects unrecognized transfers and variable frame timing.
 - The master is a Rec.709 SDR Main 10 HEVC MOV at the original size, rate and presentation times. The audio streams are copied. The renderer checks the compressed or PCM payload, decoded samples, format and timing before publishing the file locally.
-- The master sits beside its `.grade.json` settings, `.qc.json` report, a comparison JPEG and an offline HTML viewer. A revision can include a synchronized `_compare.mov` with the previous grade on the left. The HD viewing test is a local H.264 simulation. The Mac check uses AVFoundation and ColorSync on the encoded movie.
+- The master sits beside its `.grade.json` settings, `.qc.json` report, comparison sheets and an offline HTML viewer. A revision can include a synchronized `_compare.mov` with the previous grade on the left. The HD viewing test is a local H.264 simulation. The Mac check uses AVFoundation and ColorSync on the encoded movie.
 - Working files live in `.colorist/<source>-<hash>/` beside the input. Keep the recipe and reports with the delivery. The source and existing masters stay intact.
 
 ## Shot list
 
+`study` creates a neutral recipe and a working `grade.json` for the input. Repeating the scan preserves the working file. Start new trials from copies of `neutral.json` and correct the proposed cuts against the footage.
+
 `source_sha256` binds settings to the source. `title` names the trial in the proof. `look` sets the common treatment. Each entry in `shots` has an inclusive `start` frame, beginning with zero. The next start ends the previous shot. Set `hero` to a frame in that range for the viewer and `note` to a short visual observation.
 
-A shot's `grade` replaces corresponding fields in `look`. Only `bands` append. A shot can have an empty grade. Use `windows` for local corrections. None of these settings comes from a lamp category.
+A shot's `grade` replaces corresponding fields in `look`. Only `bands` append. A shot can have an empty grade. Use `windows` for local corrections.
 
 ## Tone and color
 
@@ -65,15 +67,28 @@ All windows sample the same image before local adjustments. `level` selects enco
 }
 ```
 
+## Measurements
+
+Build the measurement file from the current edit. Copy `source_sha256` and the checked shot starts from its recipe. Give each shot an `areas` object with names for the features you can identify in that shot. For example, a fixed region and a moving feature could use these entries.
+
+```json
+{
+  "backdrop": {"rect": [0.1, 0.1, 0.3, 0.4]},
+  "subject": {"points": [[0, 70, 60], [6, 78, 58]], "radius": 4}
+}
+```
+
+Choose the coordinates on this edit. A `rect` uses fractions of the frame in left, top, right, bottom order. For `points`, set the top-level `width` to the even pixel width of the pictures you marked. Each point is an ordered `[frame, x, y]` in zero-based pixels. A radius of 4 samples a 9 × 9 square. The minimum radius is 2. Both kinds of area accept a source `key`.
+
 ## Evidence
 
 - `study` records the HLG signal and frame changes on a grid with a long side of up to 192 pixels. The cut detector tests both the size and coverage of a change against nearby frames. The proposed list needs visual inspection, especially for similar angles and transitions.
-- `meter` reads [areas](studies/029/areas.json) tied to the original. Each shot has named rectangles `[left, top, right, bottom]` and optional source keys. Use `--step` to sample every Nth frame from each shot's start. A rectangle can contain several materials.
-- For moving subjects, use [marked points](studies/029/marks.json). Set `width` to the even pixel width of the pictures you marked. Use a `radius` of at least 2 pixels and ordered `points` of the form `[frame, x, y]`. Coordinates are zero-based from the top left. A radius of 10 samples a 21 × 21 square. Each mark applies to that frame alone. The interval only applies to rectangles.
+- `meter` samples rectangles every `--step` frames from each shot's start. Each marked point applies only to its own frame.
 - See `meter-<area filename without extension>/` in the project folder. `levels.csv` records frame medians on a 0 to 100 signal scale when at least ten pixels reach half selection strength. `levels.json` includes coverage, the median and 10th and 90th percentiles of frame medians, plus pooled RGB and source measurements. Check the samples on the picture before interpreting a spread.
 - The `samples` sheets draw the selected pixels in mint inside a gold boundary on the last version. They show every marked point. For rectangles they show the first, middle and last sample plus the one with the fewest matching pixels. Use these views to check placement. Use the proofs to judge color.
 - `proof` uses the same 129-point-per-axis tetrahedral tables and window math as `render`. A width below native samples the source before grading. Use `--width 0` on a few frames to check fine edges through the actual 10-bit 4:2:0 conversion. Proofs save in `proof-<view>`. Repeating a view replaces its current sheets.
-- `proof --blind` shuffles all candidates, including a baseline, once for the whole set. Judge the numbered columns across the sequence and record a choice before reading `key.json` beside the sheets. Each run has a fresh directory and a separate key. See the [contrast trial](studies/029/README.md#what-i-kept).
+- For a revision, compare the original and previous master at the start, cuts and end. If a `.qc.json` report is present, the tools also check both file hashes. Matching dimensions and timing alone cannot identify an edit.
+- `proof --blind` shuffles all candidates, including a baseline, once for the whole set. Judge the numbered columns across the sequence and record a choice before reading `key.json` beside the sheets. Each run has a fresh directory and a separate key.
 - The color model uses a 2.15 power convention internally. Still views map the encoded signal to sRGB with assumed powers of 2.2 (`mid`), 1.961 (`apple`) or 2.4 (`dark`). `review` decodes the graded files through Apple media services for the Mac images. Neutral is a rendering of the original using the engine's starting curve. The HD test uses a separate local 8-bit H.264 transcode and the 2.2 view.
 - `review` also prints the locations of inspection sheets for cuts, movement and encode error. `motion` puts two actual masters in sync, with a label strip outside the picture. The comparison is a viewing copy. Use the original-sized master for publishing.
 

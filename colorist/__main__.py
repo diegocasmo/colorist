@@ -12,7 +12,7 @@ from .survey import project, survey
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Finish a constant-rate, 10-bit HLG performance edit.")
+    parser = argparse.ArgumentParser(description="Grade a constant-rate, 10-bit HLG edit.")
     tasks = parser.add_subparsers(dest="task", required=True)
 
     def command(name, help_text):

@@ -1,6 +1,6 @@
 # Colorist
 
-Use the [grade skill](.agents/skills/grade/SKILL.md) for Diego's finished HDR guitar edits. Own the grade, inspection, revisions and export. Match the takes by eye in sequence. Keep the performance, timing and audio intact.
+For video grading, follow the [grade skill](.agents/skills/grade/SKILL.md).
 
 ## Skills
 
